@@ -1,0 +1,56 @@
+/* [SECCIÓN] Clases utilitarias */
+.contenedor {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.seccion {
+  padding: 4rem 0;
+}
+
+.tarjeta {
+  background: var(--nieve);
+  border: 1px solid var(--arena);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra-suave);
+}
+
+.btn-primario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--naranja-tierra);
+  color: var(--nieve);
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: background var(--transicion), transform var(--transicion);
+}
+
+.btn-primario:hover {
+  background: var(--naranja-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--verde-bosque);
+  border: 1.5px solid var(--verde-bosque);
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  font-weight: 600;
+  transition: all var(--transicion);
+}
+
+.btn-secundario:hover {
+  background: var(--verde-bosque);
+  color: var(--nieve);
+}

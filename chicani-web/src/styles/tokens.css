@@ -1,0 +1,23 @@
+/* [SECCIÓN] Variables globales de diseño Chicani */
+:root {
+  --verde-bosque: #1e5b3a;
+  --verde-oscuro: #14402a;
+  --verde-hoja: #3f7f55;
+  --naranja-tierra: #c8702f;
+  --naranja-hover: #a85a22;
+  --nieve: #ffffff;
+  --crema: #f6f2ea;
+  --arena: #e8dfcf;
+  --tierra: #7a5c3e;
+  --tinta: #1f2a24;
+  --tinta-suave: #5b675f;
+  --error: #b3402a;
+  --exito: #2e7d4f;
+
+  --fuente-titulo: 'Fraunces', Georgia, serif;
+  --fuente-cuerpo: 'Montserrat', system-ui, -apple-system, sans-serif;
+
+  --radio-tarjeta: 16px;
+  --sombra-suave: 0 10px 30px rgba(20, 64, 42, 0.08);
+  --transicion: 0.25s ease;
+}
