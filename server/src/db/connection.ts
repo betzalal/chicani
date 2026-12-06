@@ -19,6 +19,7 @@ export function initDb(): void {
     'ALTER TABLE eventos ADD COLUMN precio REAL NOT NULL DEFAULT 0',
     'ALTER TABLE eventos ADD COLUMN cupo_maximo INTEGER NOT NULL DEFAULT 40',
     'ALTER TABLE eventos ADD COLUMN incluye_pago TEXT',
+    'ALTER TABLE eventos ADD COLUMN es_principal INTEGER NOT NULL DEFAULT 0',
     'ALTER TABLE categorias ADD COLUMN qr_url TEXT',
     'ALTER TABLE invitados ADD COLUMN codigo_asistencia TEXT',
     "ALTER TABLE invitados ADD COLUMN metodo_pago TEXT DEFAULT 'qr'",

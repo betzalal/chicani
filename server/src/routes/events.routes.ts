@@ -39,14 +39,14 @@ eventsRouter.get('/events', (req, res) => {
   });
 });
 
-// [LÓGICA] Próximo evento para WelcomeCard
+// [LÓGICA] Próximo evento (prioriza el evento Elegido / principal)
 eventsRouter.get('/events/next', (_req, res) => {
   const row = db
     .prepare(
-      `SELECT id, nombre, categoria, fecha, detalle, imagenes
+      `SELECT id, nombre, categoria, fecha, detalle, imagenes, es_principal
        FROM eventos
-       WHERE fecha >= datetime('now', '-1 day')
-       ORDER BY fecha ASC LIMIT 1`
+       WHERE es_principal = 1 OR fecha >= datetime('now', '-1 day')
+       ORDER BY es_principal DESC, fecha ASC LIMIT 1`
     )
     .get() as any;
 
@@ -144,6 +144,18 @@ eventsRouter.put('/events/:id', verifyFirebaseToken, requireRole('editor', 'admi
   );
   const updated = db.prepare('SELECT * FROM eventos WHERE id = ?').get(id) as any;
   res.json({ event: { ...updated, imagenes: JSON.parse(updated.imagenes || '[]') } });
+});
+
+// [LÓGICA] Marcar un evento como principal (El Elegido)
+eventsRouter.patch('/events/:id/featured', verifyFirebaseToken, requireRole('editor', 'admin'), (req, res) => {
+  const id = Number(req.params.id);
+  db.prepare('UPDATE eventos SET es_principal = 0').run();
+  const info = db.prepare('UPDATE eventos SET es_principal = 1 WHERE id = ?').run(id);
+  if (info.changes === 0) {
+    res.status(404).json({ error: 'Evento no encontrado' });
+    return;
+  }
+  res.json({ ok: true, es_principal: 1 });
 });
 
 // [LÓGICA] Eliminar evento (editor o admin)

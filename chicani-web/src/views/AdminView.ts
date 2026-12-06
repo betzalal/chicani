@@ -331,6 +331,12 @@ export default defineComponent({
       msg.value = `Evento "${ev.nombre}" marcado como LLENO.`;
     }
 
+    async function marcarPrincipal(ev: any) {
+      await apiFetch(`/api/events/${ev.id}/featured`, { method: 'PATCH' });
+      await loadEvents();
+      msg.value = `⭐ "${ev.nombre}" es ahora el Evento Principal (Elegido).`;
+    }
+
     async function eliminarEvento(id: number) {
       await apiFetch(`/api/events/${id}`, { method: 'DELETE' });
       await loadEvents();
@@ -375,7 +381,7 @@ export default defineComponent({
       authStore, tab, msg, errMsg, evForm, newCategory, categories, currentCategoryQr,
       catalogItems, selectedItemIds, newItem, newsForm, editorRef, eventsList, editingEvent, selectedEventGuests, viewingGuestsFor, users,
       agregarCategoria, subirQrCategoria, pegarQrCategoria, borrarQrCategoria, subirImagenEvento, pegarImagenEvento, sumarInscrito, restarInscrito, subirImagenItem, pegarImagenItem, cambiarFotoItem,
-      agregarItemCatalogo, toggleItem, crearEvento, editarEvento, guardarEdicionEvento, marcarLleno, eliminarEvento, verInscritos, aprobarPago,
+      agregarItemCatalogo, toggleItem, crearEvento, editarEvento, guardarEdicionEvento, marcarLleno, marcarPrincipal, eliminarEvento, verInscritos, aprobarPago,
       formatText, syncEditor, subirImagenNoticia, pegarImagenNoticia, insertarImagenEnTexto, pegarImagenEnTexto, crearNoticia, cambiarRol,
     };
   },

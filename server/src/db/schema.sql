@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS eventos (
   precio REAL NOT NULL DEFAULT 0,
   cupo_maximo INTEGER NOT NULL DEFAULT 40,
   incluye_pago TEXT,
+  es_principal INTEGER NOT NULL DEFAULT 0,
   creado_por INTEGER REFERENCES usuarios(id),
   creado_en TEXT NOT NULL DEFAULT (datetime('now'))
 );

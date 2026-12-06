@@ -152,6 +152,9 @@
               </p>
             </div>
             <div class="ev-manage-actions">
+              <button type="button" class="btn-secundario" @click="marcarPrincipal(ev)">
+                {{ ev.es_principal ? '⭐ Principal' : '☆ Elegir' }}
+              </button>
               <button type="button" class="btn-secundario" @click="verInscritos(ev)">Inscritos</button>
               <button type="button" class="btn-secundario" @click="sumarInscrito(ev.id)">+1</button>
               <button type="button" class="btn-secundario" @click="restarInscrito(ev.id)">-1</button>
