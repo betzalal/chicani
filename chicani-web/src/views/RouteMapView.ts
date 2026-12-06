@@ -17,7 +17,10 @@ export default defineComponent({
     const activeMode = ref<'todos' | 'pie' | 'bici' | 'auto'>('todos');
     const selectedSlug = ref<string>('');
     const copiedMsg = ref('');
+    const userCoords = ref<[number, number] | null>(null);
     let map: any = null;
+    let maplibreglMod: any = null;
+    let userMarker: any = null;
 
     const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -50,6 +53,59 @@ export default defineComponent({
       selectedSlug.value = slug;
       router.replace(`/como-llegar/${slug}`);
       drawRoutes();
+    }
+
+    // [LÓGICA] Calcular y dibujar ruta real desde ubicación del usuario hasta Santuario de Eucaliptos
+    async function drawUserRoute() {
+      if (!map || !map.isStyleLoaded()) return;
+      const start = userCoords.value || [-68.095, -16.522];
+      const profile = activeMode.value === 'auto' ? 'driving' : activeMode.value === 'bici' ? 'cycling' : 'foot';
+
+      try {
+        const url = `https://router.project-osrm.org/route/v1/${profile}/${start[0]},${start[1]};${CHICANI_COORDS[0]},${CHICANI_COORDS[1]}?overview=full&geometries=geojson`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const coords = data.routes?.[0]?.geometry?.coordinates;
+        if (!coords?.length) return;
+
+        const srcId = 'user-live-route';
+        const layerId = 'user-live-layer';
+        const color = activeMode.value === 'bici' ? MODE_COLORS.bici : activeMode.value === 'auto' ? MODE_COLORS.auto : MODE_COLORS.pie;
+
+        if (!map.getSource(srcId)) {
+          map.addSource(srcId, { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: coords } } });
+          map.addLayer({
+            id: layerId,
+            type: 'line',
+            source: srcId,
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
+            paint: { 'line-color': color, 'line-width': 5, 'line-opacity': 0.95 },
+          });
+        } else {
+          map.getSource(srcId).setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords } });
+          map.setPaintProperty(layerId, 'line-color', color);
+        }
+
+        if (maplibreglMod) {
+          const bounds = new maplibreglMod.LngLatBounds(start, CHICANI_COORDS);
+          coords.forEach((c: [number, number]) => bounds.extend(c));
+          map.fitBounds(bounds, { padding: 60, duration: 800 });
+        }
+      } catch {
+        // Fallback silencioso si OSRM no responde
+      }
+    }
+
+    function usarMiUbicacion() {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition((pos) => {
+        userCoords.value = [pos.coords.longitude, pos.coords.latitude];
+        if (map && maplibreglMod) {
+          if (userMarker) userMarker.remove();
+          userMarker = new maplibreglMod.Marker({ color: '#C8702F' }).setLngLat(userCoords.value).addTo(map);
+        }
+        drawUserRoute();
+      });
     }
 
     function drawRoutes() {
@@ -105,6 +161,7 @@ export default defineComponent({
 
       // [LÓGICA] Carga diferida de maplibre-gl para no pesar en Home
       const maplibregl = await import('maplibre-gl');
+      maplibreglMod = maplibregl;
       await import('maplibre-gl/dist/maplibre-gl.css');
 
       if (!mapContainer.value) return;
@@ -120,6 +177,7 @@ export default defineComponent({
 
       map.on('load', () => {
         drawRoutes();
+        drawUserRoute();
       });
     });
 
@@ -128,6 +186,7 @@ export default defineComponent({
         selectedSlug.value = filteredRoutes.value[0].slug;
       }
       drawRoutes();
+      drawUserRoute();
     });
 
     onUnmounted(() => {
@@ -136,7 +195,7 @@ export default defineComponent({
 
     return {
       mapContainer, API_URL, routes, activeMode, filteredRoutes, selectedRoute,
-      elevationPoints, copiedMsg, selectRoute, googleMapsUrl, compartir,
+      elevationPoints, copiedMsg, selectRoute, googleMapsUrl, compartir, usarMiUbicacion,
     };
   },
 });

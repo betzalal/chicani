@@ -19,6 +19,7 @@
           <button :class="['mode-btn', { active: activeMode === 'auto' }]" @click="activeMode = 'auto'">
             <Car :size="16" /> Auto
           </button>
+          <button type="button" class="mode-btn" @click="usarMiUbicacion">📍 Mi ubicación</button>
         </div>
 
         <div v-if="selectedRoute" class="tarjeta float-card">
