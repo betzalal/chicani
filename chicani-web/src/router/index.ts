@@ -7,7 +7,7 @@ const router = createRouter({
   scrollBehavior: () => ({ top: 0 }),
   routes: [
     { path: '/', name: 'home', component: () => import('@/views/HomeView.vue'), meta: { title: 'Chicani · Espacio Natural' } },
-    { path: '/nosotros', name: 'nosotros', component: () => import('@/views/AboutView.vue'), meta: { title: 'Nosotros · Chicani' } },
+    { path: '/nosotros', name: 'nosotros', component: () => import('@/views/AboutView.vue'), meta: { title: 'Nosotros | Chicani, Santuario de Eucaliptos en La Paz' } },
     { path: '/actividades', name: 'actividades', component: () => import('@/views/ActivitiesView.vue'), meta: { title: 'Actividades · Chicani' } },
     { path: '/como-llegar', name: 'como-llegar', component: () => import('@/views/RouteMapView.vue'), meta: { title: 'Cómo llegar · Chicani' } },
     { path: '/como-llegar/:slug', name: 'como-llegar-ruta', component: () => import('@/views/RouteMapView.vue'), meta: { title: 'Cómo llegar · Chicani' } },

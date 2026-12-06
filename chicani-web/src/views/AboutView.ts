@@ -3,6 +3,7 @@ import { defineComponent } from 'vue';
 import NavBar from '@/components/layout/NavBar.vue';
 import FooterBar from '@/components/layout/FooterBar.vue';
 import PageHero from '@/components/layout/PageHero.vue';
+import { ABOUT_CONTENT } from '@/content/about';
 
 export default defineComponent({
   name: 'AboutView',
@@ -17,9 +18,8 @@ export default defineComponent({
     const cifras = [
       { valor: '25 min', etiqueta: 'Desde la Zona Sur de La Paz' },
       { valor: '3+ ha', etiqueta: 'De bosque y senderos naturales' },
-      { valor: '40 max', etiqueta: 'Cupos por encuentro para cuidar la calma' },
     ];
 
-    return { pilares, cifras };
+    return { c: ABOUT_CONTENT, pilares, cifras };
   },
 });
