@@ -9,15 +9,46 @@ publicRouter.get('/health', (_req, res) => {
   res.json({ status: 'ok', service: 'chicani-api', timestamp: new Date().toISOString() });
 });
 
-// [LÓGICA] Visor general de la base de datos para apichicani.safewaterislife.com
-publicRouter.get('/db-overview', (_req, res) => {
-  const tables = ['usuarios', 'eventos', 'noticias', 'invitados', 'rating', 'categorias', 'catalogo_items', 'items_evento', 'contactos', 'bajas'];
+// [LÓGICA] Visor general de la API y BD para apichicani.safewaterislife.com (estilo API Root)
+publicRouter.get('/db-overview', (req, res) => {
+  const tables = ['usuarios', 'eventos', 'noticias', 'invitados', 'rating', 'categorias', 'catalogo_items', 'items_evento', 'rutas', 'contactos', 'bajas'];
   const summary: Record<string, { total: number; rows: unknown[] }> = {};
   for (const t of tables) {
-    const total = (db.prepare(`SELECT COUNT(*) as c FROM ${t}`).get() as { c: number }).c;
-    const rows = db.prepare(`SELECT * FROM ${t} ORDER BY id DESC LIMIT 20`).all();
-    summary[t] = { total, rows };
+    try {
+      const total = (db.prepare(`SELECT COUNT(*) as c FROM ${t}`).get() as { c: number }).c;
+      const rows = db.prepare(`SELECT * FROM ${t} ORDER BY id DESC LIMIT 10`).all();
+      summary[t] = { total, rows };
+    } catch {
+      summary[t] = { total: 0, rows: [] };
+    }
   }
+
+  if (req.headers.accept?.includes('text/html')) {
+    const endpoints = [
+      { nombre: 'Health', url: '/api/health' },
+      { nombre: 'Eventos (GET/POST)', url: '/api/events' },
+      { nombre: 'Próximo Evento', url: '/api/events/next' },
+      { nombre: 'Noticias (GET/POST)', url: '/api/news' },
+      { nombre: 'Categorías', url: '/api/categories' },
+      { nombre: 'Catálogo Mochila', url: '/api/catalog-items' },
+      { nombre: 'Rutas Cómo Llegar', url: '/api/routes' },
+      { nombre: 'Redes Sociales', url: '/api/social' },
+    ];
+    const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Chicani API Root</title>
+<style>body{font-family:system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;background:#f8f9fa;color:#222}
+h1{color:#1E5B3A} .card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:1.2rem;margin-bottom:1.5rem}
+a{color:#1E5B3A;font-weight:600;text-decoration:none} a:hover{text-decoration:underline}
+pre{background:#f1f3f5;padding:1rem;border-radius:6px;overflow:auto;font-size:.85rem}</style></head>
+<body><h1>Chicani API Root (Flutter & Web)</h1>
+<div class="card"><h3>Endpoints principales</h3><ul>
+${endpoints.map((e) => `<li><strong>${e.nombre}:</strong> <a href="${e.url}">${e.url}</a></li>`).join('')}
+</ul><p><small>Auth en Flutter: enviar header <code>Authorization: Bearer &lt;firebase_idToken&gt;</code> y sincronizar con <code>POST /api/auth/sync</code>.</small></p></div>
+<div class="card"><h3>Tablas SQLite (chicani.db)</h3>
+<pre>${JSON.stringify(summary, null, 2)}</pre></div></body></html>`;
+    res.type('html').send(html);
+    return;
+  }
+
   res.json({ database: 'chicani.db (SQLite WAL)', tables: summary });
 });
 
