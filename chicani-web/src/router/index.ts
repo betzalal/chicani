@@ -21,7 +21,7 @@ const router = createRouter({
     { path: '/darme-de-baja', name: 'baja', component: () => import('@/views/UnsubscribeView.vue'), meta: { title: 'Darme de baja · Chicani' } },
     { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue'), meta: { title: 'Ingresar · Chicani' } },
     { path: '/perfil', name: 'perfil', component: () => import('@/views/ProfileView.vue'), meta: { title: 'Mi Perfil · Chicani', requiresAuth: true } },
-    { path: '/admin', name: 'admin', component: () => import('@/views/AdminView.vue'), meta: { title: 'Panel Admin · Chicani', requiresAuth: true, requiresEditor: true } },
+    { path: '/admin', name: 'admin', component: () => import('@/views/AdminView.vue'), meta: { title: 'Panel Admin · Chicani' } },
   ],
 });
 

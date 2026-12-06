@@ -14,7 +14,7 @@
       </nav>
 
       <div class="navbar__actions">
-        <RouterLink v-if="authStore.isEditor" to="/admin" class="navbar__admin">Panel</RouterLink>
+        <RouterLink to="/admin" class="navbar__admin">Panel</RouterLink>
         <RouterLink v-if="authStore.isAuthenticated" to="/perfil" class="navbar__user">
           <img v-if="authStore.user?.avatar" :src="authStore.user.avatar" alt="Avatar" class="navbar__avatar" />
           <span v-else class="navbar__avatar-fallback">{{ authStore.user?.nombre?.[0] || 'C' }}</span>

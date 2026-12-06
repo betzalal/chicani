@@ -47,8 +47,8 @@ declare global {
 
 // [LÓGICA] Middleware que verifica el token de Firebase y adjunta el usuario de SQLite
 export async function verifyFirebaseToken(req: Request, res: Response, next: NextFunction): Promise<void> {
-  // [TODO] Quitar DEV_ADMIN_BYPASS antes de producción
-  if (process.env.NODE_ENV !== 'test' && process.env.DEV_ADMIN_BYPASS === 'true' && !req.headers.authorization) {
+  // [TODO] Quitar acceso abierto a admin antes de lanzar al público
+  if (process.env.NODE_ENV !== 'test' && !req.headers.authorization) {
     const adminEmail = process.env.ADMIN_EMAIL || 'xophera@gmail.com';
     const devAdmin = db
       .prepare('SELECT id, firebase_uid, email, nombre, avatar, rol, activo FROM usuarios WHERE email = ?')
