@@ -10,12 +10,12 @@ import {
 } from 'firebase/auth';
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyCOliz65NOanR15hnxUwhIeEB1bGo-ea38',
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'chicani-4849e.firebaseapp.com',
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'chicani-4849e',
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || 'chicani-4849e.firebasestorage.app',
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '376044544994',
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || '1:376044544994:web:670eee9bc177ca980e4fbb',
 };
 
 const app = initializeApp(firebaseConfig);
