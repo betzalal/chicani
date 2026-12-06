@@ -48,7 +48,7 @@ export default defineComponent({
       const texto = encodeURIComponent(
         `Hola Chicani! Envío mi comprobante de pago para "${event.value?.nombre}" (${personas.value} personas, Total: Bs ${total.value}). Código: ${ticket.value?.codigo_asistencia || 'Pendiente'}`
       );
-      return `https://wa.me/59170000000?text=${texto}`;
+      return `https://wa.me/59176234192?text=${texto}`;
     });
 
     async function pagarConTarjeta() {

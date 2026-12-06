@@ -27,6 +27,18 @@ export default defineComponent({
       });
     });
 
+    function isPast(fecha: string): boolean {
+      const d = new Date(fecha.replace(' ', 'T'));
+      return !Number.isNaN(d.getTime()) && d.getTime() < Date.now();
+    }
+
+    function nextMonthLabel(fecha: string): string {
+      const d = new Date(fecha.replace(' ', 'T'));
+      if (Number.isNaN(d.getTime())) return 'Próximo mes';
+      d.setMonth(d.getMonth() + 1);
+      return d.toLocaleDateString('es-BO', { month: 'long', year: 'numeric' });
+    }
+
     onMounted(async () => {
       try {
         const res = await apiFetch<{ events: Evento[] }>('/api/events');
@@ -36,6 +48,6 @@ export default defineComponent({
       }
     });
 
-    return { events, selectedCategory, searchQuery, categorias, filteredEvents, eventSlug };
+    return { events, selectedCategory, searchQuery, categorias, filteredEvents, eventSlug, isPast, nextMonthLabel };
   },
 });

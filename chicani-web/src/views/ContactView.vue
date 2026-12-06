@@ -10,9 +10,20 @@
           <h2>Hablemos</h2>
           <p>Estamos en Chicani, La Paz, Bolivia. Respondemos con gusto tus consultas sobre fechas y espacios.</p>
 
-          <div class="contact-item"><MapPin :size="18" /> <span>Chicani, La Paz · Bolivia</span></div>
-          <div class="contact-item"><Phone :size="18" /> <span>+591 700 00000 (WhatsApp)</span></div>
-          <div class="contact-item"><Mail :size="18" /> <span>contacto@chicani.safewaterislife.com</span></div>
+          <div class="contact-item">
+            <MapPin :size="18" />
+            <a href="https://maps.app.goo.gl/XzFabzaL98yKxUmD9" target="_blank" rel="noopener">
+              Chicani, La Paz · Bolivia (Ver en Google Maps)
+            </a>
+          </div>
+          <div class="contact-item">
+            <Phone :size="18" />
+            <a href="https://wa.me/59176234192" target="_blank" rel="noopener">+591 76234192 (WhatsApp)</a>
+          </div>
+          <div class="contact-item">
+            <Mail :size="18" />
+            <a href="mailto:contacto@santuariodeeucaliptos.com">contacto@santuariodeeucaliptos.com</a>
+          </div>
         </div>
 
         <form class="tarjeta contact-form" @submit.prevent="enviar">

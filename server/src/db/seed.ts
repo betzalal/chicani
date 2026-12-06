@@ -102,8 +102,8 @@ export function runSeed(): void {
       'INSERT INTO redes_sociales (nombre, url, icono, orden) VALUES (?, ?, ?, ?)'
     );
     insertSocial.run('Instagram', 'https://instagram.com/chicani.bo', 'instagram', 1);
-    insertSocial.run('Facebook', 'https://facebook.com/chicani.bo', 'facebook', 2);
-    insertSocial.run('WhatsApp', 'https://wa.me/59170000000', 'message-circle', 3);
+    insertSocial.run('Facebook', 'https://www.facebook.com/santuarioeucaliptos.lp', 'facebook', 2);
+    insertSocial.run('WhatsApp', 'https://wa.me/59176234192', 'message-circle', 3);
   }
 
   // [LÓGICA] Ítems de ejemplo para "Qué llevar" en el primer evento

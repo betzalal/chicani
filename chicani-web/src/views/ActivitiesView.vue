@@ -39,12 +39,15 @@
           <!-- [SECCIÓN] Lista de tarjetas horizontales -->
           <div class="act-list">
             <article v-for="ev in filteredEvents" :key="ev.id" class="tarjeta act-card">
-              <img
-                :src="ev.imagenes[0] || 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=700&q=80'"
-                :alt="ev.nombre"
-                class="act-card__img"
-                loading="lazy"
-              />
+              <div class="act-card__media">
+                <span v-if="isPast(ev.fecha)" class="act-ribbon">Finalizado</span>
+                <img
+                  :src="ev.imagenes[0] || 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=700&q=80'"
+                  :alt="ev.nombre"
+                  class="act-card__img"
+                  loading="lazy"
+                />
+              </div>
               <div class="act-card__body">
                 <div class="act-card__top">
                   <span class="act-card__cat">{{ ev.categoria }}</span>
@@ -58,6 +61,7 @@
                   <span><MapPin :size="15" /> Chicani, La Paz</span>
                   <span><Calendar :size="15" /> {{ ev.fecha }}</span>
                   <span><Users :size="15" /> {{ ev.asistentes ?? 0 }} inscritos</span>
+                  <span v-if="isPast(ev.fecha)" class="act-next">Próxima edición: {{ nextMonthLabel(ev.fecha) }}</span>
                 </div>
               </div>
               <div class="act-card__actions">
@@ -151,6 +155,25 @@
   .act-card {
     grid-template-columns: 220px 1fr auto;
   }
+}
+.act-card__media {
+  position: relative;
+}
+.act-ribbon {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--error);
+  color: var(--nieve);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.act-next {
+  color: var(--naranja-tierra);
+  font-weight: 700;
 }
 .act-card__img {
   width: 100%;

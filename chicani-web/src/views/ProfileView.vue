@@ -14,8 +14,12 @@
         <div class="tarjeta profile-box">
           <h3>Mis eventos inscritos ({{ misEventos.length }})</h3>
           <ul class="profile-list">
-            <li v-for="ev in misEventos" :key="ev.id">
-              <RouterLink :to="`/eventos/${ev.id}`">{{ ev.nombre }} · {{ ev.fecha }}</RouterLink>
+            <li v-for="ev in misEventos" :key="ev.id" class="profile-ev">
+              <RouterLink :to="`/eventos/${ev.id}`"><strong>{{ ev.nombre }}</strong> · {{ ev.fecha }}</RouterLink>
+              <span :class="ev.estado_pago === 'pagado' ? 'badge-ok' : 'badge-wait'">
+                {{ ev.estado_pago === 'pagado' ? '✅ Inscrito (Confirmado)' : '⏳ Pendiente de verificación' }}
+                <template v-if="ev.codigo_asistencia"> · {{ ev.codigo_asistencia }}</template>
+              </span>
             </li>
           </ul>
         </div>
@@ -43,6 +47,13 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
+.profile-ev {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.badge-ok { color: var(--exito); font-size: 0.85rem; font-weight: 700; }
+.badge-wait { color: var(--naranja-tierra); font-size: 0.85rem; font-weight: 700; }
 </style>

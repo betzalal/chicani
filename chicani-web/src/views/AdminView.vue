@@ -152,11 +152,26 @@
               </p>
             </div>
             <div class="ev-manage-actions">
+              <button type="button" class="btn-secundario" @click="verInscritos(ev)">Inscritos</button>
               <button type="button" class="btn-secundario" @click="sumarInscrito(ev.id)">+1</button>
               <button type="button" class="btn-secundario" @click="restarInscrito(ev.id)">-1</button>
               <button type="button" class="btn-secundario" @click="editarEvento(ev)">Editar</button>
               <button type="button" class="btn-secundario" @click="marcarLleno(ev)">Lleno</button>
               <button type="button" class="btn-secundario" @click="eliminarEvento(ev.id)">Borrar</button>
+            </div>
+          </div>
+
+          <div v-if="viewingGuestsFor" class="guests-panel">
+            <h3>Inscritos en: {{ viewingGuestsFor }} ({{ selectedEventGuests.length }})</h3>
+            <div v-for="g in selectedEventGuests" :key="g.id" class="user-row">
+              <div>
+                <strong>{{ g.nombre || g.email }}</strong> ({{ g.contador }} pers.) · Código: <code>{{ g.codigo_asistencia || 'N/A' }}</code>
+                · Bs {{ g.total_pagado ?? 0 }} ({{ g.metodo_pago }})
+              </div>
+              <button v-if="g.estado_pago !== 'pagado'" type="button" class="btn-primario" @click="aprobarPago(g.id)">
+                Aprobar pago
+              </button>
+              <span v-else class="msg-ok">✅ Pagado</span>
             </div>
           </div>
         </div>

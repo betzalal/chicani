@@ -64,7 +64,7 @@ authRouter.get('/me', verifyFirebaseToken, (req, res) => {
   }
   const misEventos = db
     .prepare(
-      `SELECT e.id, e.nombre, e.fecha, e.categoria, i.asistio, i.contador
+      `SELECT e.id, e.nombre, e.fecha, e.categoria, i.asistio, i.contador, i.estado_pago, i.codigo_asistencia
        FROM invitados i JOIN eventos e ON e.id = i.evento_id
        WHERE i.usuario_id = ? ORDER BY e.fecha DESC`
     )

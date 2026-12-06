@@ -369,12 +369,23 @@ eventsRouter.get('/events/:id/guests', verifyFirebaseToken, requireRole('editor'
   const eventoId = Number(req.params.id);
   const guests = db
     .prepare(
-      `SELECT i.id, i.contador, i.asistio, i.fecha, u.nombre, u.email, u.avatar
+      `SELECT i.id, i.contador, i.asistio, i.codigo_asistencia, i.metodo_pago, i.estado_pago, i.total_pagado, i.fecha, u.nombre, u.email, u.avatar
        FROM invitados i JOIN usuarios u ON u.id = i.usuario_id
        WHERE i.evento_id = ? ORDER BY i.fecha DESC`
     )
     .all(eventoId);
   res.json({ guests });
+});
+
+// [LÓGICA] Aprobar pago de un invitado (editor/admin)
+eventsRouter.patch('/guests/:id/approve', verifyFirebaseToken, requireRole('editor', 'admin'), (req, res) => {
+  const id = Number(req.params.id);
+  const info = db.prepare("UPDATE invitados SET estado_pago = 'pagado' WHERE id = ?").run(id);
+  if (info.changes === 0) {
+    res.status(404).json({ error: 'Invitado no encontrado' });
+    return;
+  }
+  res.json({ ok: true, estado_pago: 'pagado' });
 });
 
 // [LÓGICA] Marcar asistencia de invitado (editor/admin)

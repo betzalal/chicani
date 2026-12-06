@@ -38,6 +38,8 @@ export default defineComponent({
     const editorRef = ref<HTMLElement | null>(null);
     const eventsList = ref<any[]>([]);
     const editingEvent = ref<any | null>(null);
+    const selectedEventGuests = ref<any[]>([]);
+    const viewingGuestsFor = ref<string>('');
     const users = ref<any[]>([]);
 
     const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
@@ -335,6 +337,19 @@ export default defineComponent({
       msg.value = 'Evento eliminado.';
     }
 
+    async function verInscritos(ev: any) {
+      const res = await apiFetch<{ guests: any[] }>(`/api/events/${ev.id}/guests`);
+      selectedEventGuests.value = res.guests;
+      viewingGuestsFor.value = ev.nombre;
+    }
+
+    async function aprobarPago(guestId: number) {
+      await apiFetch(`/api/guests/${guestId}/approve`, { method: 'PATCH' });
+      const g = selectedEventGuests.value.find((x) => x.id === guestId);
+      if (g) g.estado_pago = 'pagado';
+      msg.value = '✅ Pago aprobado e inscrito confirmado.';
+    }
+
     async function loadUsers() {
       if (!authStore.isAdmin) return;
       try {
@@ -358,9 +373,9 @@ export default defineComponent({
 
     return {
       authStore, tab, msg, errMsg, evForm, newCategory, categories, currentCategoryQr,
-      catalogItems, selectedItemIds, newItem, newsForm, editorRef, eventsList, editingEvent, users,
+      catalogItems, selectedItemIds, newItem, newsForm, editorRef, eventsList, editingEvent, selectedEventGuests, viewingGuestsFor, users,
       agregarCategoria, subirQrCategoria, pegarQrCategoria, borrarQrCategoria, subirImagenEvento, pegarImagenEvento, sumarInscrito, restarInscrito, subirImagenItem, pegarImagenItem, cambiarFotoItem,
-      agregarItemCatalogo, toggleItem, crearEvento, editarEvento, guardarEdicionEvento, marcarLleno, eliminarEvento,
+      agregarItemCatalogo, toggleItem, crearEvento, editarEvento, guardarEdicionEvento, marcarLleno, eliminarEvento, verInscritos, aprobarPago,
       formatText, syncEditor, subirImagenNoticia, pegarImagenNoticia, insertarImagenEnTexto, pegarImagenEnTexto, crearNoticia, cambiarRol,
     };
   },

@@ -53,8 +53,12 @@
             </div>
 
             <div v-if="metodoPago === 'qr'" class="pay-box">
-              <p>Escanea el QR de la categoría <strong>{{ event.categoria }}</strong> y envía tu comprobante:</p>
+              <p>Escanea el QR de la categoría <strong>{{ event.categoria }}</strong>, realiza el pago y genera tu pase:</p>
               <img :src="qrPagoUrl" alt="QR de pago" class="qr-img" />
+              <button v-if="authStore.isAuthenticated" type="button" class="btn-primario pay-btn" @click="confirmarInscripcion">
+                Ya pagué · Generar mi código de asistencia
+              </button>
+              <RouterLink v-else to="/login" class="btn-primario pay-btn">Inicia sesión para inscribirte</RouterLink>
             </div>
 
             <div v-if="metodoPago === 'deposito'" class="pay-box">
@@ -63,6 +67,10 @@
                 <strong>Banco Unión · Caja de Ahorro</strong>
                 <span>Cuenta: 1000-2345-6789 · Titular: Chicani Espacio Natural</span>
               </div>
+              <button v-if="authStore.isAuthenticated" type="button" class="btn-primario pay-btn" @click="confirmarInscripcion">
+                Ya transferí · Generar mi código de asistencia
+              </button>
+              <RouterLink v-else to="/login" class="btn-primario pay-btn">Inicia sesión para inscribirte</RouterLink>
             </div>
 
             <form v-if="metodoPago === 'tarjeta'" class="card-form" @submit.prevent="pagarConTarjeta">
