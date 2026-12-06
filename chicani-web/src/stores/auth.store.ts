@@ -9,6 +9,7 @@ import type { Usuario } from '@/types/models';
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<Usuario | null>(null);
   const loading = ref(true);
+  const syncError = ref('');
 
   const isAuthenticated = computed(() => !!user.value);
   const isEditor = computed(() => user.value?.rol === 'editor' || user.value?.rol === 'admin');
@@ -16,6 +17,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   // [LÓGICA] Sincronizar sesión de Firebase con SQLite
   async function syncUser() {
+    syncError.value = '';
     if (!auth.currentUser) {
       user.value = null;
       return;
@@ -23,8 +25,9 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       const res = await apiFetch<{ user: Usuario }>('/api/auth/sync', { method: 'POST' });
       user.value = res.user;
-    } catch {
-      user.value = null;
+    } catch (e: any) {
+      syncError.value = e.message || 'Error al sincronizar usuario con la API';
+      throw e;
     }
   }
 
@@ -61,5 +64,5 @@ export const useAuthStore = defineStore('auth', () => {
     user.value = null;
   }
 
-  return { user, loading, isAuthenticated, isEditor, isAdmin, syncUser, initAuthListener, logout };
+  return { user, loading, syncError, isAuthenticated, isEditor, isAdmin, syncUser, initAuthListener, logout };
 });
