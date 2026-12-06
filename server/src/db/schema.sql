@@ -122,5 +122,47 @@ CREATE TABLE IF NOT EXISTS catalogo_items (
   imagen TEXT
 );
 
+-- [SECCIÓN] Rutas "Cómo llegar" a Chicani
+CREATE TABLE IF NOT EXISTS rutas (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT UNIQUE NOT NULL,
+  nombre TEXT NOT NULL,
+  modo TEXT NOT NULL CHECK (modo IN ('pie','bici','auto')),
+  resumen TEXT NOT NULL CHECK (length(resumen) <= 120),
+  descripcion TEXT NOT NULL CHECK (length(descripcion) <= 2000),
+  dificultad TEXT NOT NULL DEFAULT 'media' CHECK (dificultad IN ('facil','media','dificil','experta')),
+  distancia_km REAL,
+  duracion_min INTEGER,
+  desnivel_sube_m INTEGER,
+  desnivel_baja_m INTEGER,
+  alt_max_m INTEGER,
+  alt_min_m INTEGER,
+  trazo TEXT NOT NULL,
+  gpx_url TEXT,
+  imagen TEXT,
+  mejor_epoca TEXT,
+  advertencias TEXT,
+  destacada INTEGER NOT NULL DEFAULT 0,
+  publicada INTEGER NOT NULL DEFAULT 1,
+  orden INTEGER NOT NULL DEFAULT 0,
+  creado_por INTEGER REFERENCES usuarios(id),
+  creado_en TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS ruta_puntos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ruta_id INTEGER NOT NULL REFERENCES rutas(id) ON DELETE CASCADE,
+  tipo TEXT NOT NULL CHECK (tipo IN ('inicio','mirador','agua','descanso','comida','peligro','foto','llegada')),
+  nombre TEXT NOT NULL,
+  descripcion TEXT CHECK (length(descripcion) <= 300),
+  lat REAL NOT NULL,
+  lng REAL NOT NULL,
+  imagen TEXT,
+  orden INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_rutas_modo ON rutas(modo, publicada);
+CREATE INDEX IF NOT EXISTS idx_puntos_ruta ON ruta_puntos(ruta_id);
+
 CREATE INDEX IF NOT EXISTS idx_eventos_fecha ON eventos(fecha);
 CREATE INDEX IF NOT EXISTS idx_noticias_fecha ON noticias(creado_en);

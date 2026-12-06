@@ -14,6 +14,7 @@ import { authRouter } from './routes/auth.routes.js';
 import { eventsRouter } from './routes/events.routes.js';
 import { newsRouter } from './routes/news.routes.js';
 import { adminRouter } from './routes/admin.routes.js';
+import { routesRouter } from './routes/routes.routes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -48,6 +49,7 @@ export function createApp() {
   app.use('/api', eventsRouter);
   app.use('/api', newsRouter);
   app.use('/api', adminRouter);
+  app.use('/api', routesRouter);
 
   app.use(errorHandler);
   return app;

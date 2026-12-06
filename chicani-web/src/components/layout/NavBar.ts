@@ -18,6 +18,7 @@ export default defineComponent({
       { to: '/', label: 'Inicio' },
       { to: '/nosotros', label: 'Nosotros' },
       { to: '/actividades', label: 'Actividades' },
+      { to: '/como-llegar', label: 'Cómo llegar' },
       { to: '/noticias', label: 'Noticias' },
       { to: '/contacto', label: 'Contáctanos' },
     ];

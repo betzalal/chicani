@@ -158,6 +158,95 @@ export function runSeed(): void {
     }
   }
 
+  // [LÓGICA] Rutas iniciales "Cómo llegar" a Chicani (-16.494359, -68.1212091)
+  const routeCount = (db.prepare('SELECT COUNT(*) as c FROM rutas').get() as { c: number }).c;
+  if (routeCount === 0) {
+    const insRoute = db.prepare(
+      `INSERT INTO rutas (slug, nombre, modo, resumen, descripcion, dificultad, distancia_km, duracion_min, desnivel_sube_m, desnivel_baja_m, alt_max_m, alt_min_m, trazo, imagen, mejor_epoca, advertencias, destacada, publicada, orden, creado_por)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    );
+    insRoute.run(
+      'auto-av-ciudad-del-nino',
+      'En auto por Av. Ciudad del Niño',
+      'auto',
+      'Ruta principal asfaltada y de tierra firme desde la Zona Sur hasta el Santuario.',
+      'Acceso directo en vehículo particular o taxi desde Irpavi / Av. Ciudad del Niño hasta el Santuario de Eucaliptos en Chicani. Camino referencial; en época de lluvias conducir con precaución en los últimos tramos.',
+      'facil',
+      10.2,
+      34,
+      240,
+      120,
+      3820,
+      3592,
+      JSON.stringify([
+        [-68.0885, -16.528, 3592],
+        [-68.099, -16.516, 3660],
+        [-68.111, -16.504, 3740],
+        [-68.1212091, -16.494359, 3800],
+      ]),
+      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80',
+      'Todo el año',
+      'Revisar frenos y evitar horas pico al subir.',
+      1,
+      1,
+      1,
+      adminId
+    );
+    insRoute.run(
+      'pie-av-ciudad-del-nino',
+      'Caminata por Av. Ciudad del Niño',
+      'pie',
+      'Recorrido a pie con vistas panorámicas del valle hasta Chicani.',
+      'Caminata moderada ideal para quienes disfrutan subir respirando aire puro. Incluye tramos de sendero y calle vecinal con vistas abiertas.',
+      'media',
+      7.6,
+      118,
+      277,
+      265,
+      3820,
+      3592,
+      JSON.stringify([
+        [-68.095, -16.522, 3592],
+        [-68.105, -16.512, 3690],
+        [-68.115, -16.501, 3780],
+        [-68.1212091, -16.494359, 3810],
+      ]),
+      'https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&q=80',
+      'Abril a noviembre (época seca)',
+      'Llevar agua, gorra, bloqueador solar y avisar antes de salir.',
+      1,
+      1,
+      2,
+      adminId
+    );
+    insRoute.run(
+      'bici-pampahasi-bajada',
+      'En bici: Subida a Pampahasi y bajada',
+      'bici',
+      'Ruta épica en bicicleta de montaña conectando Pampahasi con Chicani.',
+      'Recorrido para ciclistas con experiencia media-alta. Subida exigente hacia Pampahasi y descenso técnico hacia el valle de Chicani.',
+      'dificil',
+      14.5,
+      85,
+      420,
+      390,
+      3950,
+      3580,
+      JSON.stringify([
+        [-68.102, -16.51, 3650],
+        [-68.112, -16.498, 3920],
+        [-68.1212091, -16.494359, 3800],
+      ]),
+      'https://images.unsplash.com/photo-1541625602330-2277a4c46182?w=800&q=80',
+      'Mayo a octubre',
+      'Casco obligatorio, guantes y kit básico de reparación.',
+      0,
+      1,
+      3,
+      adminId
+    );
+  }
+
   console.log('Seed completado correctamente.');
 }
 
